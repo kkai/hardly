@@ -6,222 +6,231 @@
 <title>Hardly</title>
 <meta name="description" content="Hardly is a daily word game for iPhone and iPad. Say a word, then bet how many of 100 people would say it too.">
 <style>
-  /* The app's paper and ink, light and dark like the app. Gold is for "Hardly anyone". */
+  /* The app's look: a library index card on a honey-oak desk. The card stays paper in dark mode;
+     the desk dims, as in the app. */
+  @font-face { font-family: "Courier Prime"; src: url(CourierPrime-Regular.ttf); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Courier Prime"; src: url(CourierPrime-Bold.ttf); font-weight: 700; font-display: swap; }
   :root {
-    --ground: #f5f1e8; --card: #fffdf8; --text: #1c1a16; --soft: rgba(28,26,22,.74);
-    --dot: #d6cfc2; --hairline: rgba(28,26,22,.13); --gold: #cc940d; --goldtext: #8a6200;
-    --fair: #4573b8; --rare: #218c73; --vrare: #8052bd;
+    --card: #f7f1e1; --ink: #1e1712; --soft: #5e5145; --rule: #a9bdd3; --red: #a3221b; --violet: #5b3a8c;
+    --on-desk: #2a1a0e; --desk: url(desk.jpg);
+    --fair: #2f4f86; --rare: #2e6b4f; --obvious: #6b6358;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --ground: #151411; --card: #22201c; --text: #f0ebdf; --soft: rgba(240,235,223,.74);
-      --dot: #403d36; --hairline: rgba(240,235,223,.13); --gold: #f5bf38; --goldtext: #f5bf38;
-      --fair: #739ee6; --rare: #4dbf9e; --vrare: #b38cf2;
-    }
-  }
+  @media (prefers-color-scheme: dark) { :root { --on-desk: #f1e2c6; --desk: url(desk-dark.jpg); } }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--ground); color: var(--text);
-         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; }
-  h1, h2, h3, .word { font-family: "New York", ui-serif, Georgia, "Times New Roman", serif; }
-  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
-  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; padding-top: 64px; padding-bottom: 40px; }
-  h1 { margin: 0 0 14px; font-size: clamp(60px, 13vw, 104px); line-height: 1; font-weight: 700; letter-spacing: -.02em; }
-  .lede { font-size: 20px; max-width: 28em; margin: 0 0 22px; }
-  .soon { margin: 0; font-weight: 600; color: var(--goldtext); }
-  a { color: var(--goldtext); }
-  a:focus-visible { outline: 3px solid var(--fair); outline-offset: 3px; }
-  .crowd { width: 100%; max-width: 360px; display: block; margin-left: auto; }
-  .crowd .dot { fill: var(--dot); }
-  .crowd .me { fill: var(--gold); }
-  .crowd .ring { fill: none; stroke: var(--text); stroke-opacity: .45; stroke-width: 1.5; }
-  section { padding: 48px 0 8px; }
-  h2 { font-size: 32px; line-height: 1.15; margin: 0 0 14px; font-weight: 600; }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .cols > div { background: var(--card); border: 1px solid var(--hairline); border-radius: 18px; padding: 20px 22px; }
-  .cols h3 { margin: 0 0 6px; font-size: 20px; font-weight: 600; }
-  .cols p { margin: 0; color: var(--soft); }
-  .tiers { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 20px; }
-  .tiers li { display: flex; align-items: center; gap: 8px; }
-  .tiers i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
-  .example { background: var(--card); border: 1px solid var(--hairline); border-radius: 18px; padding: 22px 26px; max-width: 680px; }
+  body { margin: 0; color: var(--ink); background: #b9844c var(--desk) center top / cover fixed;
+         font: 17px/1.6 "Courier Prime", "Courier New", monospace; }
+  h1, h2, h3, .word { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  .card { background: var(--card); border-radius: 3px; position: relative;
+          box-shadow: 0 1px 1px rgba(0,0,0,.22), 0 4px 10px rgba(0,0,0,.16), 0 12px 32px rgba(0,0,0,.14);
+          background-image: repeating-linear-gradient(to bottom, transparent 0 27px, rgba(169,189,211,.5) 27px 28px);
+          background-position: 0 46px; padding: 0 26px 24px; }
+  .card .head { display: flex; justify-content: space-between; font-size: 13px; color: rgba(30,23,18,.8);
+                height: 38px; align-items: center; border-bottom: 1.5px solid var(--red); margin: 0 -26px 14px; padding: 0 16px;
+                background: var(--card); }
+  .tilt-l { transform: rotate(-.7deg); } .tilt-r { transform: rotate(.6deg); }
+  .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding-top: 56px; padding-bottom: 36px; }
+  h1 { margin: 0 0 10px; font-size: clamp(56px, 12vw, 96px); line-height: 1; font-weight: 700; }
+  .lede { font-size: 18px; margin: 0 0 16px; }
+  .soon { margin: 0; font-weight: 700; color: var(--red); }
+  a { color: var(--red); }
+  a:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+  .crowd { width: 100%; max-width: 360px; display: block; margin: 0 auto; }
+  .crowd .cell { fill: none; stroke: var(--rule); stroke-width: 2; }
+  .crowd .bet { fill: var(--violet); fill-opacity: .85; }
+  .crowd .me { fill: var(--red); }
+  .stamp { display: inline-block; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 10px;
+           border: 2px solid currentColor; outline: 1px solid currentColor; outline-offset: 2px; border-radius: 3px;
+           transform: rotate(-4deg); opacity: .9; }
+  section { padding: 40px 0 8px; }
+  h2 { font-size: 32px; line-height: 1.15; margin: 0 0 16px; font-weight: 700; color: var(--on-desk); }
+  .card h2 { color: var(--ink); }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .cols h3 { margin: 0 0 4px; font-size: 21px; font-weight: 700; }
+  .cols p { margin: 0; }
+  .tiers { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 14px 18px; }
+  .example, .price { max-width: 700px; }
   .example p { margin: 0 0 8px; }
-  .example .word { font-size: 26px; font-weight: 700; }
-  .price { background: var(--card); border: 1px solid var(--hairline); border-radius: 18px; padding: 24px 28px; max-width: 680px; }
-  .price p { margin: 0; }
-  .shots { display: flex; gap: 18px; overflow-x: auto; padding: 8px 0 18px; scroll-snap-type: x mandatory; }
-  .shots figure { margin: 0; flex: 0 0 210px; scroll-snap-align: start; }
-  .shots img { width: 210px; height: auto; display: block; border-radius: 22px; border: 1px solid var(--hairline); }
-  .shots figcaption { font-size: 15px; color: var(--soft); margin-top: 8px; }
-  footer { padding: 56px 0 72px; color: var(--soft); font-size: 15px; }
+  .example .word { font-size: 30px; font-weight: 700; margin: 0; }
+  .shots { display: flex; gap: 22px; overflow-x: auto; padding: 8px 4px 24px; scroll-snap-type: x mandatory; }
+  .shots figure { margin: 0; flex: 0 0 220px; scroll-snap-align: start; }
+  .shots img { width: 220px; height: auto; display: block; border-radius: 26px; border: 8px solid #18120e;
+               box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+  .shots figcaption { font-size: 15px; font-weight: 700; color: var(--on-desk); margin-top: 10px; }
+  footer { padding: 48px 0 64px; font-size: 15px; font-weight: 700; color: var(--on-desk); }
+  footer a { color: var(--on-desk); }
   @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; padding-top: 40px; }
-    .crowd { margin: 0 auto; max-width: 300px; }
+    .hero { grid-template-columns: 1fr; padding-top: 32px; }
     .cols { grid-template-columns: 1fr; }
   }
+  @media (prefers-reduced-motion: no-preference) { .shots { scroll-behavior: smooth; } }
 </style>
 </head>
 <body>
 <header class="wrap hero">
-  <div>
+  <div class="card tilt-l">
+    <div class="head"><span>HRD 1.1</span><span>No. 1</span></div>
     <h1>Hardly</h1>
-    <p class="lede">Five prompts a day. Say a word nobody else would, then bet how many of 100 people would say it with you. Rarity scores, and so does reading the crowd.</p>
+    <p class="lede">Five prompts a day. Say a word nobody else would, then bet how many of 100 people would say it with you. Rarity scores, and so does reading the crowd. Most rare-word games only ask for the rarest answer; Hardly also makes you call it.</p>
     <p class="soon">For iPhone and iPad. Coming to the App Store.</p>
   </div>
+  <div class="card tilt-r">
+    <div class="head"><span>Date due</span><span class="stamp" style="color:var(--violet);font-size:13px">Bet: 4</span></div>
   <svg viewBox="0 0 340 340" role="img" aria-labelledby="crowdTitle" class="crowd">
-    <title id="crowdTitle">A crowd of 100 grey dots. One dot, yours, is gold; three outlined dots around it mark a bet that four people would say the same word.</title>
-    <circle cx="18" cy="18" r="9" class="dot"/>
-    <circle cx="52" cy="18" r="9" class="dot"/>
-    <circle cx="86" cy="18" r="9" class="dot"/>
-    <circle cx="120" cy="18" r="9" class="dot"/>
-    <circle cx="154" cy="18" r="9" class="dot"/>
-    <circle cx="188" cy="18" r="9" class="dot"/>
-    <circle cx="222" cy="18" r="9" class="dot"/>
-    <circle cx="256" cy="18" r="9" class="dot"/>
-    <circle cx="290" cy="18" r="9" class="dot"/>
-    <circle cx="324" cy="18" r="9" class="dot"/>
-    <circle cx="18" cy="52" r="9" class="dot"/>
-    <circle cx="52" cy="52" r="9" class="dot"/>
-    <circle cx="86" cy="52" r="9" class="dot"/>
-    <circle cx="120" cy="52" r="9" class="dot"/>
-    <circle cx="154" cy="52" r="9" class="dot"/>
-    <circle cx="188" cy="52" r="9" class="dot"/>
-    <circle cx="222" cy="52" r="9" class="dot"/>
-    <circle cx="256" cy="52" r="9" class="dot"/>
-    <circle cx="290" cy="52" r="9" class="dot"/>
-    <circle cx="324" cy="52" r="9" class="dot"/>
-    <circle cx="18" cy="86" r="9" class="dot"/>
-    <circle cx="52" cy="86" r="9" class="dot"/>
-    <circle cx="86" cy="86" r="9" class="dot"/>
-    <circle cx="120" cy="86" r="9" class="dot"/>
-    <circle cx="154" cy="86" r="9" class="dot"/>
-    <circle cx="188" cy="86" r="9" class="dot"/>
-    <circle cx="222" cy="86" r="9" class="dot"/>
-    <circle cx="256" cy="86" r="9" class="dot"/>
-    <circle cx="290" cy="86" r="9" class="dot"/>
-    <circle cx="324" cy="86" r="9" class="dot"/>
-    <circle cx="18" cy="120" r="9" class="dot"/>
-    <circle cx="52" cy="120" r="9" class="dot"/>
-    <circle cx="86" cy="120" r="9" class="dot"/>
-    <circle cx="120" cy="120" r="9" class="dot"/>
-    <circle cx="154" cy="120" r="9" class="dot"/>
-    <circle cx="188" cy="120" r="9" class="dot"/>
-    <circle cx="222" cy="120" r="9" class="dot"/>
-    <circle cx="256" cy="120" r="9" class="dot"/>
-    <circle cx="290" cy="120" r="9" class="dot"/>
-    <circle cx="324" cy="120" r="9" class="dot"/>
-    <circle cx="18" cy="154" r="9" class="dot"/>
-    <circle cx="52" cy="154" r="9" class="dot"/>
-    <circle cx="86" cy="154" r="9" class="dot"/>
-    <circle cx="120" cy="154" r="9" class="dot"/>
-    <circle cx="154" cy="154" r="12" class="me"/>
-    <circle cx="188" cy="154" r="9" class="dot"/>
-    <circle cx="222" cy="154" r="9" class="dot"/>
-    <circle cx="256" cy="154" r="9" class="dot"/>
-    <circle cx="290" cy="154" r="9" class="dot"/>
-    <circle cx="324" cy="154" r="9" class="dot"/>
-    <circle cx="18" cy="188" r="9" class="dot"/>
-    <circle cx="52" cy="188" r="9" class="dot"/>
-    <circle cx="86" cy="188" r="9" class="dot"/>
-    <circle cx="120" cy="188" r="9" class="dot"/>
-    <circle cx="154" cy="188" r="9" class="dot"/>
-    <circle cx="188" cy="188" r="9" class="dot"/>
-    <circle cx="222" cy="188" r="9" class="dot"/>
-    <circle cx="256" cy="188" r="9" class="dot"/>
-    <circle cx="290" cy="188" r="9" class="dot"/>
-    <circle cx="324" cy="188" r="9" class="dot"/>
-    <circle cx="18" cy="222" r="9" class="dot"/>
-    <circle cx="52" cy="222" r="9" class="dot"/>
-    <circle cx="86" cy="222" r="9" class="dot"/>
-    <circle cx="120" cy="222" r="9" class="dot"/>
-    <circle cx="154" cy="222" r="9" class="dot"/>
-    <circle cx="188" cy="222" r="9" class="dot"/>
-    <circle cx="222" cy="222" r="9" class="dot"/>
-    <circle cx="256" cy="222" r="9" class="dot"/>
-    <circle cx="290" cy="222" r="9" class="dot"/>
-    <circle cx="324" cy="222" r="9" class="dot"/>
-    <circle cx="18" cy="256" r="9" class="dot"/>
-    <circle cx="52" cy="256" r="9" class="dot"/>
-    <circle cx="86" cy="256" r="9" class="dot"/>
-    <circle cx="120" cy="256" r="9" class="dot"/>
-    <circle cx="154" cy="256" r="9" class="dot"/>
-    <circle cx="188" cy="256" r="9" class="dot"/>
-    <circle cx="222" cy="256" r="9" class="dot"/>
-    <circle cx="256" cy="256" r="9" class="dot"/>
-    <circle cx="290" cy="256" r="9" class="dot"/>
-    <circle cx="324" cy="256" r="9" class="dot"/>
-    <circle cx="18" cy="290" r="9" class="dot"/>
-    <circle cx="52" cy="290" r="9" class="dot"/>
-    <circle cx="86" cy="290" r="9" class="dot"/>
-    <circle cx="120" cy="290" r="9" class="dot"/>
-    <circle cx="154" cy="290" r="9" class="dot"/>
-    <circle cx="188" cy="290" r="9" class="dot"/>
-    <circle cx="222" cy="290" r="9" class="dot"/>
-    <circle cx="256" cy="290" r="9" class="dot"/>
-    <circle cx="290" cy="290" r="9" class="dot"/>
-    <circle cx="324" cy="290" r="9" class="dot"/>
-    <circle cx="18" cy="324" r="9" class="dot"/>
-    <circle cx="52" cy="324" r="9" class="dot"/>
-    <circle cx="86" cy="324" r="9" class="dot"/>
-    <circle cx="120" cy="324" r="9" class="dot"/>
-    <circle cx="154" cy="324" r="9" class="dot"/>
-    <circle cx="188" cy="324" r="9" class="dot"/>
-    <circle cx="222" cy="324" r="9" class="dot"/>
-    <circle cx="256" cy="324" r="9" class="dot"/>
-    <circle cx="290" cy="324" r="9" class="dot"/>
-    <circle cx="324" cy="324" r="9" class="dot"/>
-    <circle cx="154" cy="120" r="13" class="ring"/>
-    <circle cx="188" cy="154" r="13" class="ring"/>
-    <circle cx="120" cy="188" r="13" class="ring"/>
+    <title id="crowdTitle">A grid of 100 squares, one per person. Yours is red; three violet squares beside it mark a bet that four people would say the same word.</title>
+    <rect x="8" y="8" width="27" height="27" class="cell"/>
+    <rect x="41" y="8" width="27" height="27" class="cell"/>
+    <rect x="74" y="8" width="27" height="27" class="cell"/>
+    <rect x="107" y="8" width="27" height="27" class="cell"/>
+    <rect x="140" y="8" width="27" height="27" class="cell"/>
+    <rect x="173" y="8" width="27" height="27" class="cell"/>
+    <rect x="206" y="8" width="27" height="27" class="cell"/>
+    <rect x="239" y="8" width="27" height="27" class="cell"/>
+    <rect x="272" y="8" width="27" height="27" class="cell"/>
+    <rect x="305" y="8" width="27" height="27" class="cell"/>
+    <rect x="8" y="41" width="27" height="27" class="cell"/>
+    <rect x="41" y="41" width="27" height="27" class="cell"/>
+    <rect x="74" y="41" width="27" height="27" class="cell"/>
+    <rect x="107" y="41" width="27" height="27" class="cell"/>
+    <rect x="140" y="41" width="27" height="27" class="cell"/>
+    <rect x="173" y="41" width="27" height="27" class="cell"/>
+    <rect x="206" y="41" width="27" height="27" class="cell"/>
+    <rect x="239" y="41" width="27" height="27" class="cell"/>
+    <rect x="272" y="41" width="27" height="27" class="cell"/>
+    <rect x="305" y="41" width="27" height="27" class="cell"/>
+    <rect x="8" y="74" width="27" height="27" class="cell"/>
+    <rect x="41" y="74" width="27" height="27" class="cell"/>
+    <rect x="74" y="74" width="27" height="27" class="cell"/>
+    <rect x="107" y="74" width="27" height="27" class="cell"/>
+    <rect x="140" y="74" width="27" height="27" class="cell"/>
+    <rect x="173" y="74" width="27" height="27" class="cell"/>
+    <rect x="206" y="74" width="27" height="27" class="cell"/>
+    <rect x="239" y="74" width="27" height="27" class="cell"/>
+    <rect x="272" y="74" width="27" height="27" class="cell"/>
+    <rect x="305" y="74" width="27" height="27" class="cell"/>
+    <rect x="8" y="107" width="27" height="27" class="cell"/>
+    <rect x="41" y="107" width="27" height="27" class="cell"/>
+    <rect x="74" y="107" width="27" height="27" class="cell"/>
+    <rect x="107" y="107" width="27" height="27" class="bet"/>
+    <rect x="140" y="107" width="27" height="27" class="cell"/>
+    <rect x="173" y="107" width="27" height="27" class="cell"/>
+    <rect x="206" y="107" width="27" height="27" class="cell"/>
+    <rect x="239" y="107" width="27" height="27" class="cell"/>
+    <rect x="272" y="107" width="27" height="27" class="cell"/>
+    <rect x="305" y="107" width="27" height="27" class="cell"/>
+    <rect x="8" y="140" width="27" height="27" class="cell"/>
+    <rect x="41" y="140" width="27" height="27" class="cell"/>
+    <rect x="74" y="140" width="27" height="27" class="cell"/>
+    <rect x="107" y="140" width="27" height="27" class="cell"/>
+    <rect x="140" y="140" width="27" height="27" class="me"/>
+    <rect x="173" y="140" width="27" height="27" class="bet"/>
+    <rect x="206" y="140" width="27" height="27" class="cell"/>
+    <rect x="239" y="140" width="27" height="27" class="cell"/>
+    <rect x="272" y="140" width="27" height="27" class="cell"/>
+    <rect x="305" y="140" width="27" height="27" class="cell"/>
+    <rect x="8" y="173" width="27" height="27" class="cell"/>
+    <rect x="41" y="173" width="27" height="27" class="cell"/>
+    <rect x="74" y="173" width="27" height="27" class="cell"/>
+    <rect x="107" y="173" width="27" height="27" class="cell"/>
+    <rect x="140" y="173" width="27" height="27" class="bet"/>
+    <rect x="173" y="173" width="27" height="27" class="cell"/>
+    <rect x="206" y="173" width="27" height="27" class="cell"/>
+    <rect x="239" y="173" width="27" height="27" class="cell"/>
+    <rect x="272" y="173" width="27" height="27" class="cell"/>
+    <rect x="305" y="173" width="27" height="27" class="cell"/>
+    <rect x="8" y="206" width="27" height="27" class="cell"/>
+    <rect x="41" y="206" width="27" height="27" class="cell"/>
+    <rect x="74" y="206" width="27" height="27" class="cell"/>
+    <rect x="107" y="206" width="27" height="27" class="cell"/>
+    <rect x="140" y="206" width="27" height="27" class="cell"/>
+    <rect x="173" y="206" width="27" height="27" class="cell"/>
+    <rect x="206" y="206" width="27" height="27" class="cell"/>
+    <rect x="239" y="206" width="27" height="27" class="cell"/>
+    <rect x="272" y="206" width="27" height="27" class="cell"/>
+    <rect x="305" y="206" width="27" height="27" class="cell"/>
+    <rect x="8" y="239" width="27" height="27" class="cell"/>
+    <rect x="41" y="239" width="27" height="27" class="cell"/>
+    <rect x="74" y="239" width="27" height="27" class="cell"/>
+    <rect x="107" y="239" width="27" height="27" class="cell"/>
+    <rect x="140" y="239" width="27" height="27" class="cell"/>
+    <rect x="173" y="239" width="27" height="27" class="cell"/>
+    <rect x="206" y="239" width="27" height="27" class="cell"/>
+    <rect x="239" y="239" width="27" height="27" class="cell"/>
+    <rect x="272" y="239" width="27" height="27" class="cell"/>
+    <rect x="305" y="239" width="27" height="27" class="cell"/>
+    <rect x="8" y="272" width="27" height="27" class="cell"/>
+    <rect x="41" y="272" width="27" height="27" class="cell"/>
+    <rect x="74" y="272" width="27" height="27" class="cell"/>
+    <rect x="107" y="272" width="27" height="27" class="cell"/>
+    <rect x="140" y="272" width="27" height="27" class="cell"/>
+    <rect x="173" y="272" width="27" height="27" class="cell"/>
+    <rect x="206" y="272" width="27" height="27" class="cell"/>
+    <rect x="239" y="272" width="27" height="27" class="cell"/>
+    <rect x="272" y="272" width="27" height="27" class="cell"/>
+    <rect x="305" y="272" width="27" height="27" class="cell"/>
+    <rect x="8" y="305" width="27" height="27" class="cell"/>
+    <rect x="41" y="305" width="27" height="27" class="cell"/>
+    <rect x="74" y="305" width="27" height="27" class="cell"/>
+    <rect x="107" y="305" width="27" height="27" class="cell"/>
+    <rect x="140" y="305" width="27" height="27" class="cell"/>
+    <rect x="173" y="305" width="27" height="27" class="cell"/>
+    <rect x="206" y="305" width="27" height="27" class="cell"/>
+    <rect x="239" y="305" width="27" height="27" class="cell"/>
+    <rect x="272" y="305" width="27" height="27" class="cell"/>
+    <rect x="305" y="305" width="27" height="27" class="cell"/>
   </svg>
+  </div>
 </header>
 <main class="wrap">
   <section>
     <h2>How a round goes</h2>
     <div class="cols">
-      <div><h3>Answer</h3><p>"Name a bird." Thirty seconds, any real answer. Eagle counts. So does merganser.</p></div>
-      <div><h3>Bet</h3><p>Drag out from your dot to say how many of 100 people would give the same answer: forty for eagle, maybe one for merganser.</p></div>
-      <div><h3>Reveal</h3><p>Up to 50 points for rarity and up to 50 for the bet. Then the words most people say, and two that hardly anyone does, with their meanings.</p></div>
+      <div class="card tilt-l"><div class="head"><span>Card 1</span><span>Answer</span></div><h3>Answer</h3><p>"Name a bird." Thirty seconds, any real answer. Eagle counts. So does merganser.</p></div>
+      <div class="card tilt-r"><div class="head"><span>Card 2</span><span>Bet</span></div><h3>Bet</h3><p>Drag out from your square to say how many of 100 people would give the same answer: forty for eagle, maybe one for merganser.</p></div>
+      <div class="card tilt-l"><div class="head"><span>Card 3</span><span>Reveal</span></div><h3>Reveal</h3><p>Up to 50 points for rarity and up to 50 for the bet. Then the words most people say, and two that hardly anyone does, with their meanings.</p></div>
     </div>
   </section>
   <section>
-    <div class="example">
-      <p>Starts with S, ends with K</p>
-      <p class="word" style="color: var(--goldtext)">skulk</p>
+    <div class="example card tilt-r">
+      <div class="head"><span>Starts with S, ends with K</span><span>No. 1</span></div>
+      <p style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="word">skulk</span><span class="stamp" style="color:var(--red)">Hardly anyone</span></p>
       <p>Fewer than 1 in 100 would say it. You bet 1. Called it: 50 for rarity, 50 for the read.</p>
     </div>
   </section>
   <section>
-    <h2>Five shades of rare</h2>
+    <div class="card tilt-l" style="max-width:760px">
+    <div class="head"><span>Five shades of rare</span><span>Stamped in ink</span></div>
     <ul class="tiers">
-      <li><i style="background:#8f8a80"></i>Obvious</li>
-      <li><i style="background:var(--fair)"></i>Fair</li>
-      <li><i style="background:var(--rare)"></i>Rare</li>
-      <li><i style="background:var(--vrare)"></i>Very rare</li>
-      <li><i style="background:var(--gold)"></i>Hardly anyone</li>
+      <li class="stamp" style="color:var(--obvious)">Obvious</li>
+      <li class="stamp" style="color:var(--fair)">Fair</li>
+      <li class="stamp" style="color:var(--rare)">Rare</li>
+      <li class="stamp" style="color:var(--violet)">Very rare</li>
+      <li class="stamp" style="color:var(--red)">Hardly anyone</li>
     </ul>
-    <p style="color:var(--soft); max-width:40em">Rarity is worked out from how often words turn up in written English, not from other players, so the game works offline and the daily five mean the same for everyone.</p>
+    <p style="margin:0">Rarity is worked out from how often words turn up in written English, not from other players, so the game works offline and the daily five mean the same for everyone.</p>
+    </div>
   </section>
   <section>
     <h2>Screens</h2>
     <div class="shots">
-      <figure><img src="shot-bet.png" width="621" height="1349" alt="The bet: the word heron above a 10 by 10 grid of dots, a few outlined around a dark centre dot, with minus and plus buttons and the number 10."><figcaption>Betting on heron</figcaption></figure>
-      <figure><img src="shot-reveal.png" width="621" height="1349" alt="The reveal: skulk in gold, labelled Hardly anyone, plus 100, one gold dot in the grid and the line You bet 1. Called it."><figcaption>A bet called</figcaption></figure>
-      <figure><img src="shot-day.png" width="621" height="1349" alt="The day's summary: 279 points out of 500, five coloured circles, and the five answers with their tiers and bets."><figcaption>The day in five circles</figcaption></figure>
-      <figure><img src="shot-ask.png" width="621" height="1349" alt="A prompt, Name a wine or a grape, with a timer ring and the letters merl typed in."><figcaption>Thirty seconds per prompt</figcaption></figure>
-      <figure><img src="shot-home.png" width="621" height="1349" alt="The home screen: a grid of dots with one gold, the line Five prompts. Say something. Bet who'd say it too., and tiles for Cabinet, Stats, Free play and Past days."><figcaption>Home</figcaption></figure>
+      <figure><img src="shot-bet.png" width="621" height="1349" alt="The bet, on an index card: kestrel above a 10 by 10 grid of squares, the red one yours and five violet ones around it, and a stamp reading 6 / 100."><figcaption>Betting on kestrel</figcaption></figure>
+      <figure><img src="shot-reveal.png" width="621" height="1349" alt="The reveal: kestrel, stamped Hardly anyone and +82, one red square in the grid with the bet dashed beside it, and the line You bet 2, about 1 would. Close."><figcaption>Hardly anyone</figcaption></figure>
+      <figure><img src="shot-day.png" width="621" height="1349" alt="The day filed: 409 points out of 500, a 7 days stamp, five stamped squares, Read the crowd 5 of 5, and the five answers with their tier stamps."><figcaption>The day, filed</figcaption></figure>
+      <figure><img src="shot-ask.png" width="621" height="1349" alt="A prompt on an index card, Name a bird, with kestrel typed in and a timer ring above."><figcaption>Thirty seconds per prompt</figcaption></figure>
+      <figure><img src="shot-home.png" width="621" height="1349" alt="Home: a brass label, today's index card with a date-due grid and a 6 days stamp, a Pull today's card button, and small cards for Cabinet, Stats, Free play and Past days."><figcaption>Home</figcaption></figure>
     </div>
   </section>
   <section>
     <h2>Also in the box</h2>
     <div class="cols">
-      <div><h3>A Cabinet</h3><p>Rare words you said, and ones you bookmarked from a reveal, kept with their meanings.</p></div>
-      <div><h3>A share card</h3><p>Your day as five coloured circles, a target for every bet you called, and none of the words.</p></div>
-      <div><h3>Widgets</h3><p>Today's first prompt, your score and a rare word on the Home Screen and Lock Screen.</p></div>
+      <div class="card tilt-r"><div class="head"><span>See also</span><span>Cabinet</span></div><h3>A Cabinet</h3><p>Rare words you said, and ones you bookmarked from a reveal, kept with their meanings.</p></div>
+      <div class="card tilt-l"><div class="head"><span>See also</span><span>Share</span></div><h3>A share card</h3><p>Your day as five coloured squares, a target for every bet you called, and none of the words.</p></div>
+      <div class="card tilt-r"><div class="head"><span>See also</span><span>Widgets</span></div><h3>Widgets</h3><p>Today's first prompt, your score and a rare word on the Home Screen and Lock Screen.</p></div>
     </div>
   </section>
   <section>
-    <div class="price">
-      <h2>Price</h2>
+    <div class="price card tilt-l">
+      <div class="head"><span>Price</span><span>Free daily</span></div>
       <p>The daily five are free. Hardly Plus is bought once and adds free play, with endless prompts, and every past day you missed. There is no subscription, no advertising and no account, and the app gathers no data.</p>
     </div>
   </section>
