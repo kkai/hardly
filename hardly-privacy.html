@@ -5,29 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hardly Privacy</title>
 <style>
-  :root { --ground: #f5f1e8; --card: #fffdf8; --text: #1c1a16; --soft: rgba(28,26,22,.74); --hairline: rgba(28,26,22,.13); --gold: #cc940d; --goldtext: #8a6200; --dot: #d6cfc2; }
-  @media (prefers-color-scheme: dark) {
-    :root { --ground: #151411; --card: #22201c; --text: #f0ebdf; --soft: rgba(240,235,223,.74); --hairline: rgba(240,235,223,.13); --gold: #f5bf38; --goldtext: #f5bf38; --dot: #403d36; }
-  }
+  /* Same desk and card as the Hardly page. */
+  @font-face { font-family: "Courier Prime"; src: url(CourierPrime-Regular.ttf); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Courier Prime"; src: url(CourierPrime-Bold.ttf); font-weight: 700; font-display: swap; }
+  :root { --card: #f7f1e1; --ink: #1e1712; --soft: #5e5145; --rule: #a9bdd3; --red: #a3221b; --violet: #5b3a8c;
+          --on-desk: #2a1a0e; --desk: url(desk.jpg); }
+  @media (prefers-color-scheme: dark) { :root { --on-desk: #f1e2c6; --desk: url(desk-dark.jpg); } }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--ground); color: var(--text);
-         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; padding: 48px 16px 88px; }
-  main { max-width: 640px; margin: 0 auto; background: var(--card); border: 1px solid var(--hairline); border-radius: 18px; padding: 32px 28px; }
-  .dots { display: flex; gap: 8px; margin-bottom: 24px; }
-  .dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--dot); }
-  .dots i.me { background: var(--gold); }
-  h1, h2 { font-family: "New York", ui-serif, Georgia, serif; }
-  h1 { font-size: 34px; line-height: 1.1; margin: 0 0 6px; }
-  h2 { font-size: 20px; margin: 28px 0 6px; }
+  body { margin: 0; color: var(--ink); background: #b9844c var(--desk) center top / cover fixed;
+         font: 16px/1.65 "Courier Prime", "Courier New", monospace; padding: 48px 16px 88px; }
+  main { max-width: 680px; margin: 0 auto; background: var(--card); border-radius: 3px; padding: 0 30px 28px;
+         transform: rotate(-.4deg);
+         box-shadow: 0 1px 1px rgba(0,0,0,.22), 0 4px 10px rgba(0,0,0,.16), 0 12px 32px rgba(0,0,0,.14);
+         background-image: repeating-linear-gradient(to bottom, transparent 0 25px, rgba(169,189,211,.45) 25px 26px);
+         background-position: 0 50px; }
+  .head { display: flex; justify-content: space-between; align-items: center; height: 40px; margin: 0 -30px 18px;
+          padding: 0 16px; font-size: 13px; color: rgba(30,23,18,.8); border-bottom: 1.5px solid var(--red); background: var(--card); }
+  .grid { display: flex; gap: 4px; }
+  .grid i { width: 11px; height: 11px; border: 1.5px solid var(--rule); }
+  .grid i.me { background: var(--red); border-color: var(--red); }
+  h1, h2 { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+  h1 { font-size: 40px; line-height: 1.1; margin: 0 0 4px; }
+  h2 { font-size: 21px; margin: 26px 0 4px; }
   p { margin: 0 0 14px; }
-  .updated { color: var(--soft); font-size: 15px; margin-bottom: 24px; }
-  a { color: var(--goldtext); }
-  footer { max-width: 640px; margin: 22px auto 0; color: var(--soft); font-size: 14px; }
+  .updated { color: var(--soft); font-size: 14px; margin-bottom: 22px; }
+  .stamp { display: inline-block; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 1px 9px;
+           color: var(--violet); border: 2px solid currentColor; outline: 1px solid currentColor; outline-offset: 2px;
+           border-radius: 3px; transform: rotate(-4deg); opacity: .9; font-size: 13px; }
+  a { color: var(--red); }
+  a:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; }
+  footer { max-width: 680px; margin: 26px auto 0; font-size: 15px; font-weight: 700; color: var(--on-desk); }
+  footer a { color: var(--on-desk); }
+  @keyframes settle { from { opacity: 0; transform: translateY(-16px) rotate(-1.6deg); } }
+  @keyframes thunk { 0% { opacity: 0; transform: rotate(-4deg) scale(1.5); } 65% { opacity: .9; transform: rotate(-4deg) scale(.96); } }
+  @keyframes stampdown { 0% { transform: scale(1.8); opacity: 0; } 60% { transform: scale(.92); opacity: 1; } }
+  @media (prefers-reduced-motion: no-preference) {
+    main { animation: settle .6s cubic-bezier(.2,.8,.2,1) both; }
+    .grid i.me { animation: stampdown .4s cubic-bezier(.3,1.4,.5,1) .6s both; }
+    .stamp { animation: thunk .35s ease-out .9s both; }
+  }
 </style>
 </head>
 <body>
 <main>
-  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i class="me"></i><i></i><i></i><i></i></div>
+  <div class="head"><span class="grid" aria-hidden="true"><i></i><i></i><i></i><i class="me"></i><i></i><i></i><i></i></span><span class="stamp">No data collected</span></div>
   <h1>Privacy</h1>
   <p class="updated">Hardly, updated 19 December 2026</p>
 
@@ -49,7 +70,7 @@
 
   <h2>Sharing</h2>
   <p>The share card is text you send yourself, through the share sheet, to whoever you choose.
-  It shows coloured circles and your score, not your words.</p>
+  It shows coloured squares and your score, not your words.</p>
 
   <h2>Buying Hardly Plus</h2>
   <p>Hardly Plus is a single purchase made through the App Store. Apple takes the payment. The app
