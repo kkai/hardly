@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hardly Privacy</title>
+<style>
+  :root { --ground: #f5f1e8; --card: #fffdf8; --text: #1c1a16; --soft: rgba(28,26,22,.74); --hairline: rgba(28,26,22,.13); --gold: #cc940d; --goldtext: #8a6200; --dot: #d6cfc2; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ground: #151411; --card: #22201c; --text: #f0ebdf; --soft: rgba(240,235,223,.74); --hairline: rgba(240,235,223,.13); --gold: #f5bf38; --goldtext: #f5bf38; --dot: #403d36; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--ground); color: var(--text);
+         font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif; padding: 48px 16px 88px; }
+  main { max-width: 640px; margin: 0 auto; background: var(--card); border: 1px solid var(--hairline); border-radius: 18px; padding: 32px 28px; }
+  .dots { display: flex; gap: 8px; margin-bottom: 24px; }
+  .dots i { width: 12px; height: 12px; border-radius: 50%; background: var(--dot); }
+  .dots i.me { background: var(--gold); }
+  h1, h2 { font-family: "New York", ui-serif, Georgia, serif; }
+  h1 { font-size: 34px; line-height: 1.1; margin: 0 0 6px; }
+  h2 { font-size: 20px; margin: 28px 0 6px; }
+  p { margin: 0 0 14px; }
+  .updated { color: var(--soft); font-size: 15px; margin-bottom: 24px; }
+  a { color: var(--goldtext); }
+  footer { max-width: 640px; margin: 22px auto 0; color: var(--soft); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i class="me"></i><i></i><i></i><i></i></div>
+  <h1>Privacy</h1>
+  <p class="updated">Hardly, updated 19 December 2026</p>
+
+  <p>Hardly has no accounts, no ads and no analytics. It gathers no information about the
+  people who play it, and it has no server of its own to send anything to.</p>
+
+  <h2>Kept on the device</h2>
+  <p>Your answers, bets and scores, the streak, the Cabinet of rare words and your settings are
+  stored on your iPhone or iPad, in a space the app shares only with its own widgets. Removing
+  the app removes all of it.</p>
+
+  <h2>How rarity is judged</h2>
+  <p>Rarity comes from a word list built into the app, estimated from how often words appear in
+  written English. Your answers are not sent anywhere or compared with other players.</p>
+
+  <h2>Reminders</h2>
+  <p>If you turn on the daily reminder, the app asks iOS for permission and schedules the
+  notification on the device. Nothing is sent to a server.</p>
+
+  <h2>Sharing</h2>
+  <p>The share card is text you send yourself, through the share sheet, to whoever you choose.
+  It shows coloured circles and your score, not your words.</p>
+
+  <h2>Buying Hardly Plus</h2>
+  <p>Hardly Plus is a single purchase made through the App Store. Apple takes the payment. The app
+  learns from Apple whether the purchase exists, keeps that yes or no on the device, and sees
+  nothing about your card or your Apple account.</p>
+
+  <h2>Going online</h2>
+  <p>The game works offline. The only connection the app opens is to the App Store, for a purchase,
+  a restore, or a check that the purchase is yours.</p>
+
+  <h2>Children</h2>
+  <p>Since the app stores nothing about any player, it stores nothing about children either.</p>
+
+  <h2>Changes</h2>
+  <p>A changed policy will be posted here under a new date.</p>
+
+  <h2>Contact</h2>
+  <p>Kai Kunze makes Hardly and answers mail about it at <a href="mailto:kai.kunze@gmail.com">kai.kunze@gmail.com</a>.</p>
+</main>
+<footer>
+  <a href="./">Hardly</a> &nbsp;/&nbsp; <a href="https://kaikunze.de/">kaikunze.de</a>
+</footer>
+</body>
+</html>
