@@ -58,7 +58,7 @@
   .shots img { width: 220px; height: auto; display: block; border-radius: 26px; border: 8px solid #18120e;
                box-shadow: 0 8px 24px rgba(0,0,0,.3); }
   .shots figcaption { font-size: 15px; font-weight: 700; color: var(--on-desk); margin-top: 10px; }
-  footer { padding: 48px 0 64px; font-size: 15px; font-weight: 700; color: var(--on-desk); }
+  footer.wrap { padding-top: 48px; padding-bottom: 64px; font-size: 15px; font-weight: 700; color: var(--on-desk); }
   footer a { color: var(--on-desk); }
   @media (max-width: 760px) {
     .hero { grid-template-columns: 1fr; padding-top: 32px; }
@@ -219,14 +219,14 @@
     <div class="cols">
       <div class="card tilt-l"><div class="head"><span>Card 1</span><span>Answer</span></div><h3>Answer</h3><p>"Name a bird." Thirty seconds, any real answer. Eagle counts. So does merganser.</p></div>
       <div class="card tilt-r"><div class="head"><span>Card 2</span><span>Bet</span></div><h3>Bet</h3><p>Drag out from your square to say how many of 100 people would give the same answer: forty for eagle, maybe one for merganser.</p></div>
-      <div class="card tilt-l"><div class="head"><span>Card 3</span><span>Reveal</span></div><h3>Reveal</h3><p>Up to 50 points for rarity and up to 50 for the bet. Then the words most people say, and two that hardly anyone does, with their meanings.</p></div>
+      <div class="card tilt-l"><div class="head"><span>Card 3</span><span>Reveal</span></div><h3>Reveal</h3><p>Up to 60 points for rarity and up to 40 for the bet. Then the words most people say, and two that hardly anyone does, with their meanings.</p></div>
     </div>
   </section>
   <section>
     <div class="example card tilt-r">
       <div class="head"><span>Starts with S, ends with K</span><span>No. 1</span></div>
       <p style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span class="word">skulk</span><span class="stamp" style="color:var(--red)">Hardly anyone</span></p>
-      <p>Fewer than 1 in 100 would say it. You bet 1. Called it: 50 for rarity, 50 for the read.</p>
+      <p>Fewer than 1 in 100 would say it. You bet 1. Called it: 60 for rarity, 40 for the read.</p>
     </div>
   </section>
   <section>
@@ -245,17 +245,18 @@
   <section>
     <h2>Screens</h2>
     <div class="shots">
-      <figure><img src="shot-bet.png" width="621" height="1349" alt="The bet, on an index card: kestrel above a 10 by 10 grid of squares, the red one yours and five violet ones around it, and a stamp reading 6 / 100."><figcaption>Betting on kestrel</figcaption></figure>
-      <figure><img src="shot-reveal.png" width="621" height="1349" alt="The reveal: kestrel, stamped Hardly anyone and +82, one red square in the grid with the bet dashed beside it, and the line You bet 2, about 1 would. Close."><figcaption>Hardly anyone</figcaption></figure>
-      <figure><img src="shot-day.png" width="621" height="1349" alt="The day filed: 409 points out of 500, a 7 days stamp, five stamped squares, Read the crowd 5 of 5, and the five answers with their tier stamps."><figcaption>The day, filed</figcaption></figure>
-      <figure><img src="shot-ask.png" width="621" height="1349" alt="A prompt on an index card, Name a bird, with kestrel typed in and a timer ring above."><figcaption>Thirty seconds per prompt</figcaption></figure>
+      <figure><img src="shot-bet.png" width="621" height="1349" alt="The bet, on an index card: luthier above a 10 by 10 grid of squares, the red one yours and five violet ones near it, and a stamp reading 6 / 100."><figcaption>Betting on luthier</figcaption></figure>
+      <figure><img src="shot-reveal.png" width="621" height="1349" alt="The reveal: luthier, stamped Hardly anyone and +88, one red square in the grid with the bet dashed beside it, and the line You bet 2, about 1 would. Close."><figcaption>Hardly anyone</figcaption></figure>
+      <figure><img src="shot-day.png" width="621" height="1349" alt="The day filed: 415 points out of 500, a 7 days stamp, five stamped squares, Read the crowd 4 of 5, and the five answers with their tier stamps."><figcaption>The day, filed</figcaption></figure>
+      <figure><img src="shot-ask.png" width="621" height="1349" alt="A prompt on an index card, Name a skilled trade, with luthier typed in and a timer ring above."><figcaption>Thirty seconds per prompt</figcaption></figure>
       <figure><img src="shot-home.png" width="621" height="1349" alt="Home: a brass label, today's index card with a date-due grid and a 6 days stamp, a Pull today's card button, and small cards for Cabinet, Stats, Free play and Past days."><figcaption>Home</figcaption></figure>
+      <figure><img src="shot-cabinet.png" width="621" height="1349" alt="The Cabinet: fez, herpetology, parsec and luthier on one card, each with its tier stamp, and a definition under herpetology."><figcaption>The Cabinet</figcaption></figure>
     </div>
   </section>
   <section>
     <h2>Also in the box</h2>
     <div class="cols">
-      <div class="card tilt-r"><div class="head"><span>See also</span><span>Cabinet</span></div><h3>A Cabinet</h3><p>Rare words you said, and ones you bookmarked from a reveal, kept with their meanings.</p></div>
+      <div class="card tilt-r"><div class="head"><span>See also</span><span>Cabinet</span></div><h3>A Cabinet</h3><p>Rare words you said, and ones you bookmarked from a reveal, kept in one place, many with their meanings.</p></div>
       <div class="card tilt-l"><div class="head"><span>See also</span><span>Share</span></div><h3>A share card</h3><p>Your day as five coloured squares, a target for every bet you called, and none of the words.</p></div>
       <div class="card tilt-r"><div class="head"><span>See also</span><span>Widgets</span></div><h3>Widgets</h3><p>Today's first prompt, your score and a rare word on the Home Screen and Lock Screen.</p></div>
     </div>
